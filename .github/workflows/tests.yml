@@ -10,19 +10,19 @@ on:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
     - name: Set up GitHub Actions
       uses: actions/checkout@v3
     - name: Use Node.js 14.x
       uses: actions/setup-node@v3
       with:
-        node-version: 14.x
+        node-version: 22.x
     - name: Check if the repository is private
       run: exit 1
       if: ${{github.event.repository.private}}
     - name: Get testing lib
-      run: set -eu && git clone --branch main --single-branch --depth 1 https://github.com/Yandex-Practicum/tests-selfmade-project-6-public.git
+      run: set -eu && git clone --branch main --single-branch --depth 1 https://git.sourcecraft.dev/practicum/tests-selfmade-project-6-public.git
     - name: Run the tests
       run: bash tests-selfmade-project-6-public/run.sh
     - name: Upload layout-compare
